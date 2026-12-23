@@ -53,7 +53,10 @@ cd ~
 git clone https://github.com/stetho/tempest-air.git Projects/tempest-air
 ```
 
-Edit `tempest-air.service` and set `INGEST_SECRET` to the shared secret configured on the dashboard.
+Edit `tempest-air.service` and set:
+
+- `INGEST_URL` to your dashboard's address and port, for example `http://your-dashboard:5001/api/ingest/air`. 5001 is the port in the dashboard's `docker-compose.yml`.
+- `INGEST_SECRET` to the same value as `AIR_INGEST_SECRET` on the dashboard. The dashboard rejects every reading if that isn't set.
 
 ```bash
 sudo cp ~/Projects/tempest-air/tempest-air.service /etc/systemd/system/
@@ -72,11 +75,11 @@ sudo systemctl restart tempest-air
 
 ## Configuration
 
-All configuration is via environment variables set in `tempest-air.service`:
+All configuration is via environment variables set in `tempest-air.service`. The defaults below apply only if a variable is missing from that file:
 
 | Variable | Default | Description |
 |---|---|---|
-| `INGEST_URL` | `http://192.168.1.5:5001/api/ingest/air` | Dashboard ingest endpoint |
+| `INGEST_URL` | `http://192.168.1.5:5001/api/ingest/air` | Dashboard ingest endpoint. Always set this to your own dashboard |
 | `INGEST_SECRET` | *(empty)* | Shared secret — must match `AIR_INGEST_SECRET` on the dashboard |
 | `POLL_INTERVAL` | `60` | Seconds between sensor readings |
 | `FLUSH_INTERVAL` | `300` | Seconds between flush attempts |
